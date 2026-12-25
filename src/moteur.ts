@@ -68,7 +68,9 @@ export function demarrer() {
     const k = a.scene === b.scene ? palier(brut) : brut < 0.5 ? 0 : 1
     const etroit = innerWidth / vh < 0.95
     const mix = (p: number, q: number) => p + (q - p) * k
-    const pos = (v: Vue) => (etroit ? v.pos.map((c, j) => v.cible[j] + (c - v.cible[j]) * v.recul) : v.pos)
+    // Entre le téléphone et le 16:9, la caméra recule pour garder le sujet à côté du texte.
+    const large = Math.max(1, 1.72 / (innerWidth / vh))
+    const pos = (v: Vue) => { const r = etroit ? v.recul : large; return v.pos.map((c, j) => v.cible[j] + (c - v.cible[j]) * r) }
     const pa = pos(a.vue), pb = pos(b.vue)
     const e = { pos: pa.map((c, j) => mix(c, pb[j])), cible: a.vue.cible.map((c, j) => mix(c, b.vue.cible[j])) } as Etat
     for (const n of nombres) e[n] = mix(a.vue[n], b.vue[n])

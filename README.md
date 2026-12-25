@@ -1,5 +1,7 @@
 # Portfolio d'Elouan Gachet
 
+En ligne : https://loul0une.github.io/Portfolio/
+
 Site d'une page en React et TypeScript, en français. Une scène three.js reste derrière le texte et la caméra suit le défilement.
 
 ## Lancer
@@ -9,6 +11,7 @@ npm install
 npm run dev      # http://localhost:5173
 npm run build    # site prêt à héberger dans dist/
 npm run preview  # vérifier dist/ en local
+npm run publier  # met en ligne sur GitHub Pages (branche gh-pages)
 ```
 
 `dist/` ne contient que des fichiers statiques aux chemins relatifs : il marche à la racine d'un domaine comme dans un sous-dossier. Ouvrir `dist/index.html` par double-clic ne marche pas, il faut un serveur.
