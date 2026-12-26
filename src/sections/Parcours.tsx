@@ -1,5 +1,5 @@
 import carte from '../carte.json'
-import { Rayures } from './communs'
+import { Rayures, Sortie } from './communs'
 
 const v = carte.villes
 const VILLES = [
@@ -45,25 +45,25 @@ export function Parcours() {
             <p className="credit">Photos : Kilian David, Nat Picture</p>
           </li>
           <li className="etape" data-lieu="lannion">
-            <img className="maison" src="./logos/universite-rennes.webp" width="480" height="215" alt="Université de Rennes" />
+            <Sortie url="https://iut-lannion.univ-rennes.fr/" className="maison-lien"><img className="maison" src="./logos/universite-rennes.webp" width="480" height="215" alt="Université de Rennes" /></Sortie>
             <h3>IUT de Lannion</h3>
             <p className="role">BUT Informatique</p>
             <p>Trois ans pour passer du sudoku en C aux applications web complètes : algorithmique, bases de données, réseau, gestion de projet.</p>
           </li>
           <li className="etape" data-lieu="lannion">
-            <img className="maison" src="./logos/exail.webp" width="480" height="234" alt="Exail Technologies" />
+            <Sortie url="https://www.exail.com/" className="maison-lien"><img className="maison" src="./logos/exail.webp" width="480" height="234" alt="Exail Technologies" /></Sortie>
             <h3>Exail Photonics, Lannion</h3>
             <p className="role">Alternant développeur, en troisième année de BUT</p>
             <p>J'y ai développé des applications web Symfony pour la production industrielle.</p>
           </li>
           <li className="etape" data-lieu="angers">
-            <img className="maison" src="./logos/logo-eseo.svg" width="300" height="110" alt="ESEO, grande école d'ingénieurs" />
+            <Sortie url="https://eseo.fr/" className="maison-lien"><img className="maison" src="./logos/logo-eseo.svg" width="300" height="110" alt="ESEO, grande école d'ingénieurs" /></Sortie>
             <h3>ESEO, Angers</h3>
             <p className="role">Première année du cycle ingénieur</p>
-            <p>Un tronc commun qui mélange informatique et électronique. Je choisirai ma spécialité plus tard. En attendant, je conçois un amplificateur audio et je code un <a href="https://github.com/Loloseiz/ProjetTrinomeE3a">jeu de la marelle</a> en Python, tous deux en projet d'école.</p>
+            <p>Un tronc commun qui mélange informatique et électronique. Je choisirai ma spécialité plus tard. En attendant, je conçois un amplificateur audio et je code un <Sortie url="https://github.com/Loloseiz/ProjetTrinomeE3a">jeu de la marelle</Sortie> en Python, tous deux en projet d'école.</p>
           </li>
           <li className="etape" data-lieu="cholet">
-            <img className="maison" src="./logos/logo-kelio.svg" width="145" height="45" alt="Kelio" />
+            <Sortie url="https://www.kelio.com/" className="maison-lien"><img className="maison" src="./logos/logo-kelio.svg" width="145" height="45" alt="Kelio" /></Sortie>
             <h3>Kelio, Cholet</h3>
             <p className="role">Alternant développeur, équipe BO</p>
             <p>Kelio édite des logiciels RH au sein du groupe Bodet. J'y suis en alternance pendant tout le cycle ingénieur.</p>

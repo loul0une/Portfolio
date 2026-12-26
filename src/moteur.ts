@@ -1,4 +1,5 @@
 import carte from './carte.json'
+import { OBJETS, ouvrirJeu } from './donnees'
 import type { Etat, creerScene as Creer } from './scene'
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s)!
@@ -79,12 +80,34 @@ export function demarrer() {
   }
 
   /* ---------- Souris et clavier ---------- */
+  /* Les objets de la scène se cliquent, sauf là où un texte ou un bouton les recouvre */
+  const bulle = $('#bulle')
+  let pointe: { x: number; y: number; cible: Element } | null = null
+  const objetSous = (p: { x: number; y: number; cible: Element | null }) =>
+    !scene || !p.cible?.closest('.vitrine') || p.cible.closest('.panneau, .titre-accueil, .fin') ? null : scene.designer((p.x / innerWidth) * 2 - 1, 1 - (p.y / innerHeight) * 2)
+  addEventListener('click', (e) => {
+    if (e.button !== 0) return
+    const id = objetSous({ x: e.clientX, y: e.clientY, cible: e.target as Element })
+    if (id === 'portable') ouvrirJeu()
+    else if (id) window.open(OBJETS[id].url, '_blank', 'noopener,noreferrer')
+  }, ecoute)
+  function survoler() {
+    const p = pointe && { ...pointe, cible: document.elementFromPoint(pointe.x, pointe.y) }
+    const id = p && souris.active ? objetSous(p) : null
+    document.documentElement.classList.toggle('sur-objet', !!id)
+    if (id && p) {
+      bulle.textContent = OBJETS[id].texte
+      bulle.style.transform = `translate(${Math.min(p.x + 18, innerWidth - bulle.offsetWidth - 12)}px, ${Math.max(12, p.y - 46)}px)`
+    }
+  }
+
   const souris = { x: 0, y: 0, active: false }
   addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return
     souris.x = (e.clientX / innerWidth) * 2 - 1
     souris.y = 1 - (e.clientY / innerHeight) * 2
     souris.active = true
+    pointe = { x: e.clientX, y: e.clientY, cible: e.target as Element }
   }, ecoute)
   document.documentElement.addEventListener('pointerleave', () => { souris.active = false }, ecoute)
 
@@ -157,7 +180,7 @@ export function demarrer() {
       if (fini.signal.aborted) return null
       const s = creerScene($<HTMLCanvasElement>('#scene'), CAPTURES)
       document.documentElement.classList.add('avec-3d')
-      addEventListener('keydown', (e) => s.clavier.touche(e.code, true), ecoute)
+      addEventListener('keydown', (e) => { if (!document.documentElement.classList.contains('en-jeu')) s.clavier.touche(e.code, true) }, ecoute)
       addEventListener('keyup', (e) => s.clavier.touche(e.code, false), ecoute)
       return s
     } catch (e) {
@@ -189,8 +212,9 @@ export function demarrer() {
         actuel.cible = actuel.cible.map((c, i) => c + (but.cible[i] - c) * f)
         for (const n of nombres) actuel[n] += (but[n] - actuel[n]) * f
       }
-      if (vu) {
+      if (vu && !document.documentElement.classList.contains('en-jeu')) {
         scene.dessiner(actuel, souris, t / 1000, dt, calme)
+        survoler()
         const o = borne((actuel.demonte - 0.8) / 0.2) * (visible($('#serveur')) ? 1 : 0)
         zoneEtiquettes.style.opacity = String(o)
         if (o > 0) for (const el of etiquettes) {

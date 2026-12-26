@@ -120,6 +120,23 @@ export function creerScene(canvas: HTMLCanvasElement, captures: string[]) {
   beurre.rotation.y = 0.3
   bureau.add(portable.g, clavier.g, petiteSouris.g, casque.g, serveur.g, galette, kouign, bolee, beurre)
 
+  /* Volumes cliquables, invisibles et jamais dessinés */
+  const cliquables: THREE.Mesh[] = []
+  const volume = (id: string, b: THREE.Box3) => {
+    const t = b.getSize(new THREE.Vector3())
+    const m = new THREE.Mesh(new THREE.BoxGeometry(t.x, t.y, t.z))
+    b.getCenter(m.position)
+    m.name = id
+    m.updateMatrixWorld()
+    cliquables.push(m)
+    return m
+  }
+  scene.updateMatrixWorld(true)
+  for (const [id, o] of Object.entries({ portable: portable.g, clavier: clavier.g, souris: petiteSouris.g, casque: casque.g })) volume(id, new THREE.Box3().setFromObject(o))
+  volume('serveur', new THREE.Box3(new THREE.Vector3(4.38, 0, -1.95), new THREE.Vector3(5.42, 3.1, 1.2)))
+  const demontees = volume('serveur', new THREE.Box3(new THREE.Vector3(5.42, 0, -2.4), new THREE.Vector3(7.6, 3.4, 1)))
+  const tour = volume('phare', new THREE.Box3(new THREE.Vector3(9.7, -5.8, -21.9), new THREE.Vector3(13.5, 3.9, -18.1)))
+
   /* Captures affichées sur le portable */
   const chargeur = new THREE.TextureLoader()
   const textures = captures.map((u) => {
@@ -147,6 +164,12 @@ export function creerScene(canvas: HTMLCanvasElement, captures: string[]) {
   return {
     taille,
     clavier,
+    /** L'objet cliquable sous la souris, ou null. */
+    designer(x: number, y: number) {
+      rayon.setFromCamera(new THREE.Vector2(x, y), camera)
+      const liste = bureau.visible ? cliquables.filter((m) => m !== demontees || demontePrecedent > 0.6) : [tour]
+      return rayon.intersectObjects(liste)[0]?.object.name ?? null
+    },
     liberer() { pmrem.dispose(); rendu.dispose() },
     dessiner(e: Etat, souris: { x: number; y: number; active: boolean }, temps: number, dt: number, calme: boolean) {
       /* Ciel et lumière */

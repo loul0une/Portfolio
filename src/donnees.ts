@@ -1,15 +1,16 @@
-export type Logo = { nom: string; fichier: string }
-const l = (nom: string, fichier: string): Logo => ({ nom, fichier: `./logos/${fichier}` })
+export type Logo = { nom: string; fichier: string; url: string }
+const l = (nom: string, fichier: string, url: string): Logo => ({ nom, fichier: `./logos/${fichier}`, url: `https://${url}` })
 
 export const T = {
-  ts: l('TypeScript', 'typescript.svg'), js: l('JavaScript', 'javascript.svg'), php: l('PHP', 'php.svg'), python: l('Python', 'python.svg'),
-  java: l('Java', 'java.svg'), c: l('C', 'c.svg'), symfony: l('Symfony', 'symfony.svg'), vue: l('Vue', 'vuejs.svg'), react: l('React', 'react.svg'),
-  node: l('Node.js', 'nodejs.svg'), postgres: l('PostgreSQL', 'postgresql.svg'), mysql: l('MySQL', 'mysql.svg'), mongo: l('MongoDB', 'mongodb.svg'),
-  docker: l('Docker', 'docker.svg'), linux: l('Linux', 'linux.svg'), git: l('Git', 'git.svg'), tailscale: l('Tailscale', 'tailscale.svg'),
-  sqlite: l('SQLite', 'sqlite.svg'), three: l('three.js', 'threejs.svg'), express: l('Express', 'express.svg'), redis: l('Redis', 'redis.svg'),
+  ts: l('TypeScript', 'typescript.svg', 'www.typescriptlang.org'), js: l('JavaScript', 'javascript.svg', 'developer.mozilla.org/fr/docs/Web/JavaScript'), php: l('PHP', 'php.svg', 'www.php.net'), python: l('Python', 'python.svg', 'www.python.org'),
+  java: l('Java', 'java.svg', 'dev.java'), c: l('C', 'c.svg', 'fr.wikipedia.org/wiki/C_(langage)'), symfony: l('Symfony', 'symfony.svg', 'symfony.com'), vue: l('Vue', 'vuejs.svg', 'fr.vuejs.org'), react: l('React', 'react.svg', 'fr.react.dev'),
+  node: l('Node.js', 'nodejs.svg', 'nodejs.org/fr'), postgres: l('PostgreSQL', 'postgresql.svg', 'www.postgresql.org'), mysql: l('MySQL', 'mysql.svg', 'www.mysql.com/fr/'), mongo: l('MongoDB', 'mongodb.svg', 'www.mongodb.com'),
+  docker: l('Docker', 'docker.svg', 'www.docker.com'), linux: l('Linux', 'linux.svg', 'www.kernel.org'), git: l('Git', 'git.svg', 'git-scm.com'), tailscale: l('Tailscale', 'tailscale.svg', 'tailscale.com'),
+  sqlite: l('SQLite', 'sqlite.svg', 'sqlite.org'), three: l('three.js', 'threejs.svg', 'threejs.org'), express: l('Express', 'express.svg', 'expressjs.com'), redis: l('Redis', 'redis.svg', 'redis.io'),
 }
 
-export type Projet = { vue: string; nom: string; logo: string; intro: string; points: string[]; pile: Logo[]; capture: string; alt: string; arrets: number }
+export type Projet = { vue: string; nom: string; logo: string; intro: string; points: string[]; pile: Logo[]; capture: string; alt: string; arrets: number; depot?: string }
+/** Ajouter `depot: 'https://…'` à un projet dès que son dépôt est public : le lien « Voir le code » apparaît. */
 export const PROJETS: Projet[] = [
   {
     vue: 'coloquito', nom: 'Coloquito', logo: './logos/coloquito.svg', arrets: 3,
@@ -31,24 +32,24 @@ export const PROJETS: Projet[] = [
   },
 ]
 
-export type Gare = { nom: string; texte: string; logos: string[] }
+export type Gare = { nom: string; texte: string; logos: Logo[] }
 export const LIGNES: { titre: string; teinte: string; gares: Gare[] }[] = [
   { titre: 'Regarder un film', teinte: '#ffd23f', gares: [
-    { nom: 'Seerr', texte: 'Un ami demande un film ou une série.', logos: ['seerr.svg'] },
-    { nom: 'Telegram', texte: 'Je reçois la demande sur mon téléphone.', logos: ['telegram.svg'] },
-    { nom: 'Sonarr et Radarr', texte: "Ils s'occupent de la recherche et du rangement.", logos: ['sonarr.svg', 'radarr.svg'] },
-    { nom: 'Jellyfin', texte: 'On regarde, chacun chez soi.', logos: ['jellyfin.svg'] },
+    { nom: 'Seerr', texte: 'Un ami demande un film ou une série.', logos: [l('Seerr', 'seerr.svg', 'seerr.dev')] },
+    { nom: 'Telegram', texte: 'Je reçois la demande sur mon téléphone.', logos: [l('Telegram', 'telegram.svg', 'telegram.org')] },
+    { nom: 'Sonarr et Radarr', texte: "Ils s'occupent de la recherche et du rangement.", logos: [l('Sonarr', 'sonarr.svg', 'sonarr.tv'), l('Radarr', 'radarr.svg', 'radarr.video')] },
+    { nom: 'Jellyfin', texte: 'On regarde, chacun chez soi.', logos: [l('Jellyfin', 'jellyfin.svg', 'jellyfin.org')] },
   ] },
   { titre: 'Lancer une partie', teinte: '#ff9d8a', gares: [
-    { nom: 'Bot Telegram', texte: 'Un joueur demande le démarrage, sans passer par moi.', logos: ['telegram.svg'] },
-    { nom: 'Project Zomboid', texte: 'Le serveur de jeu se lance.', logos: ['project-zomboid.svg'] },
+    { nom: 'Bot Telegram', texte: 'Un joueur demande le démarrage, sans passer par moi.', logos: [l('Telegram', 'telegram.svg', 'telegram.org')] },
+    { nom: 'Project Zomboid', texte: 'Le serveur de jeu se lance.', logos: [l('Project Zomboid', 'project-zomboid.svg', 'projectzomboid.com')] },
     { nom: 'Plus personne', texte: "Il s'arrête tout seul et rend la mémoire aux autres.", logos: [] },
   ] },
   { titre: 'Garder un œil dessus', teinte: '#7fd6cf', gares: [
-    { nom: 'Homarr', texte: 'Le tableau de bord qui réunit tout.', logos: ['homarr.svg'] },
-    { nom: 'Beszel', texte: 'La supervision de la machine.', logos: ['beszel.svg'] },
-    { nom: 'WUD', texte: 'Il signale les nouvelles versions.', logos: ['wud.webp'] },
-    { nom: 'Vaultwarden', texte: 'Mes mots de passe, chez moi.', logos: ['vaultwarden.svg'] },
+    { nom: 'Homarr', texte: 'Le tableau de bord qui réunit tout.', logos: [l('Homarr', 'homarr.svg', 'homarr.dev')] },
+    { nom: 'Beszel', texte: 'La supervision de la machine.', logos: [l('Beszel', 'beszel.svg', 'beszel.dev')] },
+    { nom: 'WUD', texte: 'Il signale les nouvelles versions.', logos: [l('WUD', 'wud.webp', 'github.com/getwud/wud')] },
+    { nom: 'Vaultwarden', texte: 'Mes mots de passe, chez moi.', logos: [l('Vaultwarden', 'vaultwarden.svg', 'github.com/dani-garcia/vaultwarden')] },
   ] },
 ]
 
@@ -58,5 +59,17 @@ export const INGREDIENTS: [string, Logo[]][] = [
   ['Données', [T.postgres, T.mysql, T.mongo]],
   ['Infra et outils', [T.docker, T.linux, T.git, T.tailscale]],
 ]
-export const SOCLE = [l('Debian', 'debian-linux.svg'), T.docker, l('Dokploy', 'dokploy.svg'), T.tailscale]
-export const TRAVAUX = [l('Immich', 'immich.svg'), l('Nextcloud', 'nextcloud.svg'), l('Paperless-ngx', 'paperless-ngx.svg'), l('Pi-hole', 'pi-hole.svg')]
+export const SOCLE = [l('Debian', 'debian-linux.svg', 'www.debian.org'), T.docker, l('Dokploy', 'dokploy.svg', 'dokploy.com'), T.tailscale]
+export const TRAVAUX = [l('Immich', 'immich.svg', 'immich.app'), l('Nextcloud', 'nextcloud.svg', 'nextcloud.com/fr/'), l('Paperless-ngx', 'paperless-ngx.svg', 'docs.paperless-ngx.com'), l('Pi-hole', 'pi-hole.svg', 'pi-hole.net')]
+
+/** Ce qui se clique dans la scène 3D. */
+export const OBJETS: Record<string, { texte: string; url?: string }> = {
+  portable: { texte: 'Jouer à Sable chaud' },
+  clavier: { texte: 'MCHOSE Ace 60, voir la fiche', url: 'https://www.mchose.store/products/mchose-ace-60-hall-effect-magnetic-switch-gaming-keyboard' },
+  souris: { texte: 'Razer Basilisk V3 X HyperSpeed, voir la fiche', url: 'https://www.razer.com/fr-fr/gaming-mice/razer-basilisk-v3-x-hyperspeed' },
+  casque: { texte: 'SteelSeries Arctis 1, voir la fiche', url: 'https://www.fnac.com/Casque-Gaming-SteelSeries-Arctis-1-Noir/a13500088/w-4' },
+  serveur: { texte: 'Dell OptiPlex 3080, voir la fiche', url: 'https://www.afbshop.fr/dell-optiplex-3080/fr-50573-b' },
+  phare: { texte: 'Phare de Mean Ruz, voir sur la carte', url: "https://www.google.com/maps/search/?api=1&query=Phare+de+Mean+Ruz%2C+Ploumanac%27h" },
+}
+export const FICHE_PORTABLE = 'https://www.materiel.net/produit/202307100029.html'
+export const ouvrirJeu = () => dispatchEvent(new Event('ouvrir-jeu'))

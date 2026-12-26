@@ -22,6 +22,8 @@ npm run publier  # met en ligne sur GitHub Pages (branche gh-pages)
 | --- | --- |
 | Textes | `src/App.tsx`, `src/sections/`, `src/donnees.ts` |
 | Logos | `public/logos/` |
+| Liens des logos et des objets 3D, dépôts des projets | `src/donnees.ts` |
+| Mini-jeu « Sable chaud » | `src/jeu.ts` (partie), `src/sections/Jeu.tsx` (affichage) |
 | Couleurs, tailles | `src/style.css` |
 | Points de vue de la caméra, heure du ciel, capture affichée | `VUES` dans `src/moteur.ts` |
 | Ajouter une capture | un WebP de 1280 x 800 dans `public/captures/`, puis `CAPTURES` dans `src/moteur.ts` |
